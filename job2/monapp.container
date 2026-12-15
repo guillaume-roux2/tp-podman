@@ -1,0 +1,25 @@
+[Unit]
+Description=Site monapp (nginx durci, rootless)
+
+[Container]
+Image=localhost/monapp:1.0
+ContainerName=monapp
+PublishPort=8080:8080
+# Durcissement du Job 2.1
+DropCapability=all
+ReadOnly=true
+Tmpfs=/tmp
+NoNewPrivileges=true
+PodmanArgs=--memory=128m --pids-limit=100
+
+[Service]
+# Redémarre automatiquement en cas de plantage
+Restart=always
+
+[Install]
+# Démarre au boot
+WantedBy=default.target
+
+[Quadlet]
+# Ne pas attendre "network-online" (jamais signalé sur cette VM Debian)
+DefaultDependencies=false
