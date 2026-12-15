@@ -1,0 +1,11 @@
+# Étape 1 : préparation du site
+FROM docker.io/library/alpine:3.22 AS build
+COPY site/ /site
+# Fichiers lisibles par tous, modifiables par personne d'autre que le propriétaire
+RUN chmod -R a+rX,go-w /site
+
+# Étape 2 : image finale, nginx non-root
+FROM docker.io/nginxinc/nginx-unprivileged:1.28-alpine
+COPY --from=build /site /usr/share/nginx/html
+USER 101
+EXPOSE 8080
